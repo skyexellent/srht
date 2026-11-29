@@ -1,48 +1,4 @@
-"""
-Игровой бот для Telegram-чата: лут, аура, дуэли, казино, кража, магазин, активность.
-Установка: pip install aiogram
-Запуск:    python bot.py
-Перед запуском: вставьте токен в BOT_TOKEN и свой ID в ADMIN_IDS,
-в @BotFather отправьте /setprivacy -> Disable.
-"""
-import asyncio
-import logging
-import random
-import sqlite3
-import time
-import uuid
-from datetime import datetime, timedelta, timezone
 
-from aiogram import Bot, Dispatcher, F
-from aiogram.filters import CommandStart
-from aiogram.types import (
-    CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, MessageEntity,
-)
-
-# ================= НАСТРОЙКИ =================
-BOT_TOKEN = "8012510614:AAGrHF3eZ_xx2_QEWh89Fz9PgLE-fMyTOZQ"
-ADMIN_IDS = {5572404492}     # ваш Telegram ID (узнать: @userinfobot)
-LOG_CHAT_ID = 0             # id чата для логов, 0 = выключено (для групп начинается с -100)
-DB_FILE = "bot.db"
-TZ = timezone(timedelta(hours=3))  # Москва; для другого пояса поменяйте hours
-
-# Премиум-эмодзи: (символ-заглушка, custom_emoji_id). Пустой ID = обычный символ.
-EMOJI = {
-    "coin": ("🪙", ""),
-    "aura": ("✨", ""),
-    "duel": ("⚔️", ""),
-    "win": ("🏆", ""),
-}
-
-DAY = 86400
-LOOT_MIN, LOOT_MAX = 200, 500
-LOOT_AURA = 5
-LUCKY_CHANCE = 0.05
-DUEL_DEFAULT, DUEL_MIN = 100, 10
-DUEL_COOLDOWN = 3600
-DUEL_TIMEOUT = 120
-DUEL_WIN_AURA, DUEL_LOSE_AURA = 10, 5
-BOOST_BONUS = 0.10
 SHIELD_PRICE, BOOST_PRICE = 150, 80
 CASINO_COOLDOWN, CASINO_WIN = 60, 0.5
 STEAL_COOLDOWN, STEAL_CHANCE = 7200, 0.3
